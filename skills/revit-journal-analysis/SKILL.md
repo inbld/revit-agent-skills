@@ -11,7 +11,8 @@ operation and, if it came to that, the crash. This skill turns one journal into 
 
 Everything here works on the text of the file. The script in `scripts/journal_scan.py` is an optional
 speed-up; without it, follow the method below by reading the file. The analysis always runs on the
-original journal, with its real names and paths.
+original journal, with its real names and paths. `templates/report.html` is an optional HTML form of
+the diagnosis (section 7).
 
 **Read journals; never run one.** A journal is also a replay script: opening it in Revit repeats the
 session.
@@ -385,16 +386,40 @@ the finding. Mask only when the text leaves the user (section 9).
 
 ## 7. The diagnosis
 
-Short. In this shape:
+Lead with the answer. The reader should know from the first line whether anything is wrong.
 
-```
-What happened: <one or two sentences: session, version, how it ended, when>
-Likely cause:  <the add-in / command / link / setting, and the evidence line(s)>
-Also seen:     <separate real faults, each once with its count - or "nothing else">
-Check next:    <1-3 concrete checks that would confirm or fix the cause>
-Confidence:    <high / medium / low, and what would raise it>
-```
+1. **Verdict**, the first line of the answer, in bold, one of:
+   - **Problem found:** [the finding in a few words]
+   - **No problem found:** [for example "normal session, normal exit"]
+   - **Can't tell from this journal:** [what is missing, for example "the file stops before the crash"]
+2. **TL;DR**: one or two sentences: what went wrong (or that nothing did), the cause, the first thing
+   to do.
+3. **Sections**, as Markdown headings or bold labels:
+   - **What happened**: session, version, how it ended, when.
+   - **Likely cause**: the add-in / command / link / setting, and the evidence: the few journal lines
+     that carry it (section 6), in a code block or a table of time, line and meaning.
+   - **Also seen**: separate real faults, each once with its count, or "nothing else".
+   - **Check next**: 1-3 concrete checks that would confirm or fix the cause.
+   - **Confidence**: high / medium / low, and what would raise it.
 
+This is the minimum, not a limit. Add sections, tables, a timeline or more detail whenever the case
+needs it (several crashes, many journals, a long sync history), and give a simple case a short answer.
+
+Form:
+- Plain Markdown in the chat is the default; it works in every agent.
+- Nothing before the verdict: no "I'll start by reading..." or other progress lines in the answer.
+- Never put the whole answer in a code block. Only quoted journal lines go in code blocks.
+
+**HTML report (optional).** When you can write or show a file (an agent with a file tool, Claude Code,
+Claude artifacts, Cowork, ChatGPT canvas), or the user asks for a report to keep or send, also write
+the diagnosis as one HTML file from `templates/report.html`. Fill its frame (verdict banner, TL;DR,
+the sections above), add any further sections at its marked place, quote the lines as they are
+(HTML-escaped), and keep it self-contained: no links to fonts, scripts or styles on the web. Save it
+where the user asks, otherwise in the working folder (not in the Journals or CER folder), named after
+the journal (`journal.0101.report.html` for `journal.0101.txt`). In the chat, still give the verdict
+and the TL;DR, and say where the file is.
+
+Content:
 - Name the cause by what the journal shows: the add-in and its command class, the command id, the
   link, the span and its seconds, the HTTP status. Cite the Autodesk article when a string matched one.
 - If nothing failed, say so: a normal exit with only noise is a healthy session.

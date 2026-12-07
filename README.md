@@ -53,3 +53,4 @@ problems are welcome as examples.
 
 - [`revit-journal-analysis`](skills/revit-journal-analysis/SKILL.md): reads a Revit journal file and
   gives a short diagnosis of a crash, a hang, a slow open, a failing add-in or a cloud link problem.
+  It can also write the diagnosis as a self-contained HTML report to keep or send.

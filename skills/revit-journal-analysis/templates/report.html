@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  Revit journal report: optional HTML form of the diagnosis (SKILL.md section 7).
+
+  How to fill it:
+  - Copy this file, replace every [bracketed] placeholder, delete what does not apply.
+  - Keep exactly one verdict banner: class "problem", "ok" or "unknown".
+  - The sections below are the minimum, not a limit. Add any sections, tables, timelines or lists
+    the case needs at the marked place near the end, or inside any section. Rename or reorder
+    freely when that reads better.
+  - Quote journal lines exactly as they are, real names and paths included, but escape them for
+    HTML: & as &amp;  < as &lt;  > as &gt;  (journal trace lines contain "<").
+  - Keep the file self-contained: no links to fonts, scripts, stylesheets or images on the web,
+    so it opens offline and can be attached to an e-mail. Plain HTML and CSS; no script needed.
+  - Delete these comments in the finished report if you like; they do not show.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revit journal report: [journal file name]</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1d1f23;
+    --muted: #5d6470;
+    --line: #d9dde3;
+    --panel: #f5f6f8;
+    --code-bg: #f0f1f4;
+    --problem: #b42318;
+    --problem-bg: #fdecea;
+    --ok: #18794e;
+    --ok-bg: #e7f6ee;
+    --unknown: #8a5a00;
+    --unknown-bg: #fdf3dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e8eb;
+      --muted: #9aa1ad;
+      --line: #33373e;
+      --panel: #1e2126;
+      --code-bg: #23272d;
+      --problem: #ff8a80;
+      --problem-bg: #3a1d1b;
+      --ok: #6fd3a0;
+      --ok-bg: #173225;
+      --unknown: #f2c063;
+      --unknown-bg: #3a2f17;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1rem; margin: 20px 0 8px; }
+  p, ul, ol { margin: 0 0 12px; }
+  li { margin-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 20px; }
+  .meta span + span::before { content: " \00b7  "; }
+
+  .verdict {
+    border: 1px solid currentColor;
+    border-left-width: 6px;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 0 0 16px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .verdict .label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .verdict .headline { display: block; font-size: 1.2rem; font-weight: 600; color: var(--fg); margin-top: 2px; }
+  .verdict.problem { color: var(--problem); background: var(--problem-bg); }
+  .verdict.ok { color: var(--ok); background: var(--ok-bg); }
+  .verdict.unknown { color: var(--unknown); background: var(--unknown-bg); }
+
+  .tldr { background: var(--panel); border-radius: 8px; padding: 12px 18px; margin: 0 0 8px; }
+  .tldr p:last-child { margin-bottom: 0; }
+
+  code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace; font-size: 0.86rem; }
+  code { background: var(--code-bg); border-radius: 4px; padding: 1px 4px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0 0 12px;
+  }
+  pre code { background: none; padding: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 0.94rem; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  td code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  td.time { white-space: nowrap; color: var(--muted); }
+
+  .confidence { display: inline-block; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 640px) {
+    main { padding: 20px 14px 32px; }
+    th, td { padding: 6px 6px; }
+  }
+  @media print {
+    :root { --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --panel: #f3f3f3; --code-bg: #f3f3f3; }
+    body { font-size: 11pt; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    h2 { break-after: avoid; }
+    tr, pre, .verdict { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Revit journal report</h1>
+  <p class="meta">
+    <span>[journal file name]</span>
+    <span>[Revit version and build]</span>
+    <span>[session start - end, local time]</span>
+    <span>Written [date]</span>
+  </p>
+
+  <!-- VERDICT: keep one. class="problem" | "ok" | "unknown" -->
+  <div class="verdict problem">
+    <span class="label">[Problem found | No problem found | Can't tell from this journal]</span>
+    <span class="headline">[the finding in one short line]</span>
+  </div>
+
+  <!-- TL;DR: one or two sentences a reader can stop after. -->
+  <div class="tldr">
+    <p><strong>TL;DR</strong> [one or two sentences: what went wrong (or that nothing did), the cause, and the first thing to do.]</p>
+  </div>
+
+  <section id="what-happened">
+    <h2>What happened</h2>
+    <p>[Session, version, how it ended, when.]</p>
+  </section>
+
+  <section id="likely-cause">
+    <h2>Likely cause</h2>
+    <p>[The add-in / command / link / setting, named as the journal shows it, and why it is the cause.]</p>
+
+    <h3>Evidence</h3>
+    <table>
+      <thead><tr><th>Time</th><th>Journal line</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="time">[hh:mm:ss]</td>
+          <td><code>[journal line, as it is, HTML-escaped]</code></td>
+          <td>[meaning]</td>
+        </tr>
+        <!-- one row per line that carries the finding -->
+      </tbody>
+    </table>
+    <!-- Optional: a longer excerpt, as it is:
+    <pre><code>[several consecutive journal lines, HTML-escaped]</code></pre>
+    -->
+  </section>
+
+  <section id="also-seen">
+    <h2>Also seen</h2>
+    <ul>
+      <li>[A separate real fault, once, with its count - or "Nothing else."]</li>
+    </ul>
+  </section>
+
+  <section id="check-next">
+    <h2>Check next</h2>
+    <ol>
+      <li>[A concrete check that would confirm or fix the cause.]</li>
+    </ol>
+  </section>
+
+  <section id="confidence">
+    <h2>Confidence</h2>
+    <p><span class="confidence">[High | Medium | Low]</span> [why, and what would raise it.]</p>
+  </section>
+
+  <!-- ===================== MORE SECTIONS =====================
+       Add here anything else the case needs, as many as you like: a timeline, several crashes,
+       a table per journal, a list of add-ins, long spans, sync times, sources and Autodesk
+       articles. This frame never limits the content.
+       ========================================================= -->
+
+  <footer>
+    [Written by an AI agent from the journal text with the revit-journal-analysis skill. Check the quoted lines in the journal before acting on them.]
+  </footer>
+
+</main>
+</body>
+</html>
