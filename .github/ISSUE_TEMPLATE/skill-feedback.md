@@ -4,8 +4,8 @@ about: A diagnosis that was wrong or missed something, or an idea for a skill
 title: "[revit-journal-analysis] "
 ---
 
-Never attach a journal. Quote only the lines that matter, with user, computer, project and path
-names masked.
+Never attach the original journal. Quote the lines that matter, with user, computer, project and path
+names masked, or attach a masked copy (`journal_scan.py --mask`) after you have read it.
 
 **Skill and agent** (for example: revit-journal-analysis, Claude Code)
 

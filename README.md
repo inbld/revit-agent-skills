@@ -45,8 +45,9 @@ Wrong diagnosis, something missed, or an idea?
 [GitHub account](https://github.com/signup)). Or ask your agent to report it: it writes the summary
 and opens the issue with `gh issue create`, or gives you the text to paste.
 
-Never attach a journal: only the diagnosis and the few lines that matter, with names and paths
-masked.
+Never attach the original journal. Send the diagnosis and the few lines that matter, or a masked copy
+you have read (the skill makes one, see "Sharing a journal" in its SKILL.md). Masked journals of real
+problems are welcome as examples.
 
 ## Skills
 

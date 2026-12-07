@@ -268,7 +268,8 @@ Confidence:    <high / medium / low, and what would raise it>
 
 `scripts/journal_scan.py` does sections 3 to 6 mechanically: it prints the session facts, the leads,
 last commands, crash markers, API errors, longest spans, dialogs, cloud and memory figures, with names
-and paths masked (model names become `model-1.rvt`, ... in the order the journal opened them).
+and paths masked (model names become `model-1.rvt`, ... in the order the journal opened them; families
+`family-1.rfa`, templates `template-1.rte`).
 Python 3.8+, standard library only:
 
 ```
@@ -279,7 +280,26 @@ Given a folder it lists the journals and scans the newest. `--no-redact` shows r
 user's own screen only. Its leads are pointers, not the diagnosis: check each against the lines it
 cites, then write section 7 yourself.
 
-## 9. Feedback
+## 9. Sharing a journal
+
+To send a journal to someone (a forum, Autodesk support, IT, an add-in's developer, an issue here),
+send a masked copy, never the original:
+
+```
+python -I scripts/journal_scan.py <journal> --mask [--words=<code>,<code>]
+```
+
+It writes `<journal>.masked.txt` and leaves the original as it is. It prints what it masked and what may
+still be a name: document, view and sheet names, non-Latin words, and `??` runs (Revit writes non-Latin
+names as `?`). Show that list to the user, ask which words are private (project or client codes) and run
+again with `--words`. The user reads the copy and decides; the tool does not promise a clean copy.
+
+Without Python, mask by hand as in section 6, whole words only, plus: machine names on
+`found for host <name>: <ip>` lines (name and IP), `x-ads-ctx-user=<id>` (the account id), every path
+(also `..\`, `Cloud Models://`, `BIM 360://`), project folders and project codes from model names.
+Keep add-in names, command ids, exception text, times and version numbers.
+
+## 10. Feedback
 
 If the diagnosis turned out wrong, missed something, or the user has an idea for this skill, offer to
 open an issue at https://github.com/inbld/revit-agent-skills/issues. Show the user the text first and
@@ -287,7 +307,8 @@ open it only if they agree.
 
 - Write: what was asked, your diagnosis, what was wrong or missing, and the few lines that matter,
   redacted (section 6).
-- Never attach or paste the journal. No names of people, computers, companies or projects.
+- Never attach or paste the original journal. A masked copy (section 9) only after the user has read
+  it. No names of people, computers, companies or projects.
 - If `gh` is installed and signed in: `gh issue create --repo inbld/revit-agent-skills --title "..."
   --body "..."`. Otherwise give the user the text and the link
   https://github.com/inbld/revit-agent-skills/issues/new (a GitHub account is needed).
