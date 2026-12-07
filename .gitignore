@@ -1,0 +1,42 @@
+# Local working notes: never published
+notes/
+
+# Real Revit journals and crash data. Only the synthetic samples in skills/*/samples/ are tracked.
+journal*.txt
+!skills/*/samples/journal*.txt
+journal*.abbrev
+journal*.log
+*.extra.zip
+*.dmp
+dmpuserinfo.xml
+CER/
+
+# Revit models and families
+*.rvt
+*.rfa
+*.rte
+*.rft
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+.claude/settings.local.json
+
+# Local scratch
+scratch/
+tmp/
+*.tmp
+*.log
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

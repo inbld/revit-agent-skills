@@ -1,0 +1,92 @@
+' 0:< Initial VM: Avail 134213270 MB, Used 24 MB, Peak 24; RAM: Avail 30512 MB, Used 61 MB, Peak 24
+'C 07-Dec-2026 12:41:05.210;  started recording journal file
+' Build: 20261015_1515(x64)
+' Branch: RELEASE_2026.5.1
+' Release: 2026.5.1
+Dim Jrn
+Set Jrn = CrsJournalScript
+Jrn.Directive "Version"  , "2026.000", "2.169"
+Jrn.Directive "Username"  , "jdoe"
+  ' [Jrn.CommandLine] Rvt.Attr.ParentProcess: explorer.exe 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0
+' 0:< License mode: User
+' 0:< Revit Graphics Information
+' 0:< 	Current Mode : DirectX Hardware
+' 1:< DX Device: DirectX 11, Hardware
+' [Jrn.AddInManifest] Rvt.Attr.AddInManifest: ExampleTools.addin Rvt.Attr.AddInType: ExternalApplication Rvt.Attr.AddInName: ExampleTools Rvt.Attr.AddInId: 1b2c3d4e-0000-4000-8000-000000000001
+' [Jrn.AddInManifest] Rvt.Attr.AddInManifest: SampleViewer.addin Rvt.Attr.AddInType: ExternalApplication Rvt.Attr.AddInName: SampleViewer Rvt.Attr.AddInId: 5e6f7a8b-0000-4000-8000-000000000002
+' 0:< API_ERROR { : Assembly version conflict in some references in ExampleTools.dll assembly
+'Addin's module System.Text.Json of version 8.0.0.5 conflicts with same preloaded module of version 6.0.0.0
+' 0:< API_ERROR { : Assembly version conflict in some references in SampleViewer.dll assembly
+'Addin's module Newtonsoft.Json of version 13.0.0.0 conflicts with same preloaded module of version 12.0.0.0
+' 0:< API_SUCCESS { Starting External Application: ExampleTools, Class: ExampleTools.App, Vendor : EXMP(Example Tools Ltd), Assembly: ExampleTools.dll }
+' 0:< API_SUCCESS { Starting External Application: SampleViewer, Class: SampleViewer.App, Vendor : SMPL(Sample Software), Assembly: SampleViewer.dll }
+' 0:< API_SUCCESS { Registering DocumentOpened event by application SampleViewer (5e6f7a8b-0000-4000-8000-000000000002). }
+' 0:< API_SUCCESS { Registering Idling event by application ExampleTools (1b2c3d4e-0000-4000-8000-000000000001). }
+'C 07-Dec-2026 12:41:19.877;   ->wait for ForgeUnitsAdapter::configureFolders
+'   4.102233   1:<<<wait for ForgeUnitsAdapter::configureFolders
+' 0:< ::12:: Delta VM: Avail -310 -> 134212960 MB, Used +402 -> 426 MB, Peak +402 -> 426 MB; RAM: Avail -455 -> 30057 MB, Used +398 -> 459 MB, Peak +398 -> 459 MB
+' 0:< GUI Resource Usage GDI: Avail 9312, Used 688, User: Used 241
+'E 07-Dec-2026 12:41:31.004;   0:<
+  Jrn.Command "Ribbon"  , "Open an existing project , ID_REVIT_FILE_OPEN"
+' 0:< ModelPath Created: Is server path = True, Region = "US", Central server = "", Path = "CLD://US/{0000aaaa-0000-0000-0000-000000000001}Example Project/{0000bbbb-0000-0000-0000-000000000001}Tower-A.rvt"
+  ' [Jrn.BasicFileInfo] Rvt.Attr.Worksharing: Cloud Central Rvt.Attr.Username:  Rvt.Attr.CentralModelPath: Autodesk Docs://Example Project/Tower-A.rvt Rvt.Attr.RevitBuildVersion: Autodesk Revit 2026 (Build: 26.5.10.15 (x64))
+'  38.200713!!!!!! 2:!!!BIG_GAP [Cloud]openOntoDesktop
+'   4.877102   2:<<loadLinkedDocuments [2]
+' 0:< ::18:: Delta VM: Avail -1204 -> 134211756 MB, Used +1190 -> 1616 MB, Peak +1190 -> 1616 MB; RAM: Avail -1301 -> 28756 MB, Used +1188 -> 1647 MB, Peak +1188 -> 1647 MB
+' 3:< API_ERROR {  System.NullReferenceException exception(Object reference not set to an instance of an object.) was thrown from a handler of Autodesk.Revit.Proxy.DB.Events.DocumentOpenedEventArgsProxy event. The API event handler was registered by application SampleViewer (5e6f7a8b-0000-4000-8000-000000000002). }
+' 3:< API_ERROR {  System.NullReferenceException exception(Object reference not set to an instance of an object.) was thrown from a handler of Autodesk.Revit.Proxy.DB.Events.DocumentOpenedEventArgsProxy event. The API event handler was registered by application SampleViewer (5e6f7a8b-0000-4000-8000-000000000002). }
+' 3:< API_ERROR {  System.NullReferenceException exception(Object reference not set to an instance of an object.) was thrown from a handler of Autodesk.Revit.Proxy.DB.Events.DocumentOpenedEventArgsProxy event. The API event handler was registered by application SampleViewer (5e6f7a8b-0000-4000-8000-000000000002). }
+' 1:< Third Party Updater 'Example: Numbering Updater' registered for document 'Tower-A.rvt'.
+'   2.310558   2:<<[Cloud]postLoadDocument
+'H 07-Dec-2026 12:42:16.950;   0:<
+Jrn.Directive "WindowSize"  , "[Tower-A.rvt]", "Floor Plan: 01 - Ground" , 1612, 868
+'E 07-Dec-2026 12:44:02.301;   0:<
+  Jrn.MouseMove    0 ,    811 ,    402
+'E 07-Dec-2026 12:44:03.117;   0:<
+  Jrn.Wheel    0 ,   -120 ,    811 ,    402
+'E 07-Dec-2026 12:47:12.640;   0:<
+  Jrn.Command "Ribbon"  , "Create a wall , ID_OBJECTS_WALL"
+'E 07-Dec-2026 12:47:20.012;   0:<
+  Jrn.LButtonDown    1 ,    512 ,    388
+'E 07-Dec-2026 12:47:21.445;   0:<
+  Jrn.LButtonUp    0 ,    512 ,    388
+'  1.204417        7:<<;PERF;MISC;regenerating
+Jrn.Data  _
+        "Transaction Successful"  , "Wall"
+' 0:< ::34:: Delta VM: Avail -22 -> 134211734 MB, Used +14 -> 1630 MB, Peak +0 -> 1640 MB; RAM: Avail -30 -> 28726 MB, Used +12 -> 1659 MB, Peak +0 -> 1668 MB
+'E 07-Dec-2026 12:50:44.918;   0:<
+  Jrn.RibbonEvent "TabActivated:ExampleTools"
+'E 07-Dec-2026 12:50:46.207;   0:<
+  Jrn.RibbonEvent "Execute external command:CustomCtrl_%CustomCtrl_%CustomCtrl_%ExampleTools%Model%CheckRooms%CheckRoomsCommand:ExampleTools.Commands.CheckRooms"
+'   0.812054   1:<<<API External Command Time
+' 0:< TaskDialog "12 rooms checked. No problems found."
+'Id : TaskDialog_ExampleTools_CheckRooms
+'CommonButtons : OK
+Jrn.Data  _
+        "TaskDialogResult"  , "12 rooms checked. No problems found." ,  _
+         "OK"  _
+        , "IDOK"
+'E 07-Dec-2026 12:58:30.775;   0:<
+  Jrn.Command "KeyboardShortcut"  , "Align , ID_ALIGN"
+'  2.087331        7:<<;PERF;MISC;regenerating
+Jrn.Data  _
+        "Transaction Successful"  , "Align"
+' 0:< ::51:: Delta VM: Avail -18 -> 134211716 MB, Used +9 -> 1639 MB, Peak +0 -> 1668 MB; RAM: Avail -21 -> 28705 MB, Used +8 -> 1667 MB, Peak +0 -> 1668 MB
+' 0:< GUI Resource Usage GDI: Avail 9104, Used 896, User: Used 302
+'E 07-Dec-2026 13:05:58.102;   0:<
+  Jrn.Command "ProjectBrowser"  , "Open a view , ID_OPEN_VIEW"
+'E 07-Dec-2026 13:06:07.540;   0:<
+  Jrn.RibbonEvent "Execute external command:CustomCtrl_%CustomCtrl_%CustomCtrl_%ExampleTools%Sheets%RenumberSheets%RenumberSheetsCommand:ExampleTools.Commands.RenumberSheets"
+' 0:< ::63:: Delta VM: Avail -96 -> 134211620 MB, Used +88 -> 1727 MB, Peak +88 -> 1756 MB; RAM: Avail -102 -> 28603 MB, Used +90 -> 1757 MB, Peak +90 -> 1758 MB
+' 0:< ::64:: Delta VM: Avail -341 -> 134211279 MB, Used +330 -> 2057 MB, Peak +330 -> 2086 MB; RAM: Avail -352 -> 28251 MB, Used +329 -> 2086 MB, Peak +328 -> 2086 MB
+' 0:< ANTECEDENT:
+'editor ArrowEditor
+' 0:< Exception occurred
+'C 07-Dec-2026 13:06:34.361;   0:< ExceptionCode=0xe0434352 ExceptionFlags=0x00000081 ExceptionAddress=00007FF912345678
+'C 07-Dec-2026 13:06:34.361;  captureTryCrash 0xc0000005
+' 2:< SLOG $1a2b3c4d 2026-12-07 13:06:34.400 >Crash
+' 0:< TaskDialog "Revit has experienced a fatal error and cannot continue. "
+'Id : TaskDialog_Fatal_Error_Occured
+' 0:< Unconverted MessageBox "An unrecoverable error has occurred.  The program will now be terminated.  Any unsaved work will be lost."
+' 2:< Exception occurred during Revit crash protection. UI might be locked. Unsaved document changes might be lost.
+'C 07-Dec-2026 13:06:41.185;  program terminated

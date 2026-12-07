@@ -1,0 +1,100 @@
+' 0:< Initial VM: Avail 134213270 MB, Used 22 MB, Peak 22; RAM: Avail 24180 MB, Used 58 MB, Peak 22
+'C 07-Dec-2026 08:52:11.604;  started recording journal file
+' Build: 20250902_1145(x64)
+' Branch: RELEASE_2025.4.2
+' Release: 2025.4.2
+Dim Jrn
+Set Jrn = CrsJournalScript
+Jrn.Directive "Version"  , "2025.000", "2.155"
+Jrn.Directive "Username"  , "asmith"
+  ' [Jrn.CommandLine] Rvt.Attr.ParentProcess: explorer.exe 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0
+' 0:< License mode: User
+' 0:< Revit Graphics Information
+' 0:< 	Current Mode : DirectX Hardware
+' 1:< DX Device: DirectX 11, Hardware
+' [Jrn.AddInManifest] Rvt.Attr.AddInManifest: ExampleTools.addin Rvt.Attr.AddInType: ExternalApplication Rvt.Attr.AddInName: ExampleTools Rvt.Attr.AddInId: 1b2c3d4e-0000-4000-8000-000000000001
+' 0:< API_ERROR { : Assembly version conflict in some references in ExampleTools.dll assembly
+'Addin's module System.Text.Json of version 8.0.0.5 conflicts with same preloaded module of version 6.0.0.0
+' 0:< API_SUCCESS { Starting External Application: ExampleTools, Class: ExampleTools.App, Vendor : EXMP(Example Tools Ltd), Assembly: ExampleTools.dll }
+'C 07-Dec-2026 08:52:24.019;   ->wait for ForgeUnitsAdapter::configureFolders
+'   3.551870   1:<<<wait for ForgeUnitsAdapter::configureFolders
+' 0:< ::11:: Delta VM: Avail -298 -> 134212972 MB, Used +377 -> 399 MB, Peak +377 -> 399 MB; RAM: Avail -412 -> 23768 MB, Used +371 -> 429 MB, Peak +371 -> 429 MB
+'E 07-Dec-2026 08:53:40.388;   0:<
+  Jrn.Command "Ribbon"  , "Open an existing project , ID_REVIT_FILE_OPEN"
+' 0:< ModelPath Created: Is server path = True, Region = "EMEA", Central server = "", Path = "CLD://EMEA/{0000cccc-0000-0000-0000-000000000002}Example Campus/{0000dddd-0000-0000-0000-000000000002}Hospital-B.rvt"
+  ' [Jrn.BasicFileInfo] Rvt.Attr.Worksharing: Cloud Central Rvt.Attr.Username:  Rvt.Attr.CentralModelPath: Autodesk Docs://Example Campus/Hospital-B.rvt Rvt.Attr.RevitBuildVersion: Autodesk Revit 2024 (Build: 24.3.0.20 (x64))
+'C 07-Dec-2026 08:53:52.771;   ->ADocumentUpgrade::docUpgrade
+'   6.204118   2:<<ADocumentUpgrade::docUpgrade
+'C 07-Dec-2026 08:53:59.120;   ->loadLinkedDocuments
+' 0:< ModelPath Created: Is server path = True, Region = "EMEA", Central server = "", Path = "CLD://EMEA/{0000cccc-0000-0000-0000-000000000002}Example Campus/{0000eeee-0000-0000-0000-000000000003}Hospital-B-MEP.rvt"
+'   3.902554   3:<<reloadLinkedInstances [1/3]
+' 0:< ModelPath Created: Is server path = True, Region = "EMEA", Central server = "", Path = "CLD://EMEA/{0000cccc-0000-0000-0000-000000000002}Example Campus/{0000ffff-0000-0000-0000-000000000004}Hospital-B-STR.rvt"
+'   4.118730   3:<<reloadLinkedInstances [2/3]
+' 0:< ModelPath Created: Is server path = True, Region = "EMEA", Central server = "", Path = "CLD://EMEA/{00001111-0000-0000-0000-000000000005}Example Survey/{00002222-0000-0000-0000-000000000006}Site-Survey.rvt"
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000001
+'C 07-Dec-2026 08:54:38.904;   0:< End processing HTTP request after 30012.4410ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000002
+'C 07-Dec-2026 08:55:39.512;   0:< End processing HTTP request after 30008.1172ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000003
+'C 07-Dec-2026 08:56:40.230;   0:< End processing HTTP request after 30010.9020ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000004
+'C 07-Dec-2026 08:57:41.008;   0:< End processing HTTP request after 30011.5536ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< File not found exception: cld://EMEA/{00001111-0000-0000-0000-000000000005}Example Survey/{00002222-0000-0000-0000-000000000006}Site-Survey.rvt
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000005
+'C 07-Dec-2026 08:58:41.660;   0:< End processing HTTP request after 30009.0071ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000006
+'C 07-Dec-2026 08:59:42.301;   0:< End processing HTTP request after 30012.7713ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000007
+'C 07-Dec-2026 09:00:42.955;   0:< End processing HTTP request after 30010.0028ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000008
+'C 07-Dec-2026 09:01:43.612;   0:< End processing HTTP request after 30011.2290ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< File not found exception: cld://EMEA/{00001111-0000-0000-0000-000000000005}Example Survey/{00002222-0000-0000-0000-000000000006}Site-Survey.rvt
+' 0:< Operation - PatientOperationRetryAlgo.retryMethod: SessionToken: User's Name asmith, User's Machine Name WS-07, Operation GUID 00000000-1111-4000-8000-000000000009
+'C 07-Dec-2026 09:02:44.270;   0:< End processing HTTP request after 30009.8813ms - 403
+'Rvt.Attr.CollectException: {"message":"Request failed with status code 403", "code":"ERR_BAD_REQUEST"}
+' 0:< File not found exception: cld://EMEA/{00001111-0000-0000-0000-000000000005}Example Survey/{00002222-0000-0000-0000-000000000006}Site-Survey.rvt
+'  521.766204!!!!!!!! 3:!!!BIG_GAP reloadLinkedInstances [3/3]
+'  548.310995!!!!!!!! 2:!!!BIG_GAP loadLinkedDocuments [3]
+'  571.402817!!!!!!!! 2:!!!BIG_GAP [Cloud]openOntoDesktop
+'   2.951006   2:<<[Cloud]postLoadDocument
+' 0:< ::22:: Delta VM: Avail -2610 -> 134210362 MB, Used +2598 -> 2997 MB, Peak +2598 -> 2997 MB; RAM: Avail -2702 -> 21066 MB, Used +2590 -> 3019 MB, Peak +2590 -> 3019 MB
+' 0:< TaskDialog "Revit could not find or read 1 reference. Some linked models will not be loaded."
+'Id : TaskDialog_Missing_Linked_Files
+'CommonButtons : OK
+Jrn.Data  _
+        "TaskDialogResult"  , "Revit could not find or read 1 reference. Some linked models will not be loaded." ,  _
+         "OK"  _
+        , "IDOK"
+'H 07-Dec-2026 09:03:20.441;   0:<
+Jrn.Directive "WindowSize"  , "[Hospital-B.rvt]", "Floor Plan: Level 1" , 1580, 842
+'E 07-Dec-2026 09:06:12.207;   0:<
+  Jrn.MouseMove    0 ,    640 ,    355
+'E 07-Dec-2026 09:08:31.552;   0:<
+  Jrn.Command "Ribbon"  , "Create a wall , ID_OBJECTS_WALL"
+'E 07-Dec-2026 09:08:39.004;   0:<
+  Jrn.LButtonDown    1 ,    601 ,    371
+'E 07-Dec-2026 09:08:40.118;   0:<
+  Jrn.LButtonUp    0 ,    601 ,    371
+'  2.733190        7:<<;PERF;MISC;regenerating
+Jrn.Data  _
+        "Transaction Successful"  , "Wall"
+' 0:< ::31:: Delta VM: Avail -17 -> 134210345 MB, Used +11 -> 3008 MB, Peak +0 -> 3019 MB; RAM: Avail -20 -> 21046 MB, Used +10 -> 3029 MB, Peak +0 -> 3029 MB
+' 0:< GUI Resource Usage GDI: Avail 9021, Used 979, User: Used 344
+'E 07-Dec-2026 09:14:55.630;   0:<
+  Jrn.Command "Internal"  , "Quit the application; prompts to save projects , ID_APP_EXIT"
+' 0:< TaskDialog "Do you want to save changes to Hospital-B.rvt?"
+'Id : TaskDialog_Save_Changes_To_Local
+'CommonButtons : Yes, No, Cancel
+Jrn.Data  _
+        "TaskDialogResult"  , "Do you want to save changes to Hospital-B.rvt?" ,  _
+         "No"  _
+        , "IDNO"
+'C 07-Dec-2026 09:15:02.884;  finished recording journal file
