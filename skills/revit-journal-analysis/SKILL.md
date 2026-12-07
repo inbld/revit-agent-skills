@@ -417,7 +417,9 @@ the sections above), add any further sections at its marked place, quote the lin
 (HTML-escaped), and keep it self-contained: no links to fonts, scripts or styles on the web. Save it
 where the user asks, otherwise in the working folder (not in the Journals or CER folder), named after
 the journal (`journal.0101.report.html` for `journal.0101.txt`). In the chat, still give the verdict
-and the TL;DR, and say where the file is.
+and the TL;DR, and say where the file is. The report is a file on the user's side: it quotes real
+names and paths, so never publish it as a web page or share it anywhere unless the user asks. If the
+user wants to share it outside, point them to section 9 (a masked journal) first.
 
 Content:
 - Name the cause by what the journal shows: the add-in and its command class, the command id, the
