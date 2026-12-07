@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revit journal report: journal.0101.txt</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --ink: #17202b;
+    --muted: #556070;
+    --rule: #d6dce4;
+    --rule-soft: #e7ebf0;
+    --accent: #1d5a9e;
+    --accent-soft: #e3ecf7;
+    --code-bg: #eef2f6;
+    --zebra: #f8fafc;
+    --problem: #b3261e;
+    --problem-bg: #fdeceb;
+    --ok: #126b40;
+    --ok-bg: #e4f4eb;
+    --unknown: #885200;
+    --unknown-bg: #fcf0d9;
+    --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141a;
+      --surface: #161d26;
+      --ink: #e4e9ef;
+      --muted: #9ca8b7;
+      --rule: #2c3644;
+      --rule-soft: #222b37;
+      --accent: #82b2ec;
+      --accent-soft: #1b2a3e;
+      --code-bg: #1d2631;
+      --zebra: #19212b;
+      --problem: #ff9d93;
+      --problem-bg: #3a1b19;
+      --ok: #76d7a6;
+      --ok-bg: #12301f;
+      --unknown: #f1c46d;
+      --unknown-bg: #35290f;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 var(--sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 940px; margin: 0 auto; padding: 40px 24px 56px; }
+  p, li { max-width: 76ch; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--accent); }
+  ol > li::marker { font-weight: 700; }
+  strong { font-weight: 650; }
+
+  .kicker { margin: 0 0 6px; color: var(--accent); font-size: 0.875rem; font-weight: 650; }
+  h1 { font-size: 2rem; line-height: 1.15; font-weight: 750; letter-spacing: -0.015em; margin: 0 0 20px; }
+  .titleblock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    margin: 0 0 24px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .titleblock div { padding: 10px 14px; border-right: 1px solid var(--rule-soft); min-width: 0; }
+  .titleblock div:last-child { border-right: 0; }
+  .titleblock dt { font-size: 0.75rem; color: var(--muted); margin: 0 0 2px; }
+  .titleblock dd { margin: 0; font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere; }
+
+  .verdict {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 22px;
+    margin: 0 0 16px;
+    border-radius: 12px;
+    border: 1px solid currentColor;
+    border-left-width: 8px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .verdict.problem { color: var(--problem); background: var(--problem-bg); }
+  .verdict.ok { color: var(--ok); background: var(--ok-bg); }
+  .verdict.unknown { color: var(--unknown); background: var(--unknown-bg); }
+  .verdict .icon { display: none; width: 44px; height: 44px; }
+  .verdict.problem .icon-problem, .verdict.ok .icon-ok, .verdict.unknown .icon-unknown { display: block; }
+  .verdict.problem { --mark: var(--problem-bg); }
+  .verdict.ok { --mark: var(--ok-bg); }
+  .verdict.unknown { --mark: var(--unknown-bg); }
+  .verdict .icon .mk-s { stroke: var(--mark); }
+  .verdict .icon .mk-f { fill: var(--mark); }
+  .verdict .label { display: block; font-size: 0.9375rem; font-weight: 750; }
+  .verdict .headline { display: block; margin-top: 2px; font-size: 1.375rem; line-height: 1.3; font-weight: 650; color: var(--ink); }
+
+  .tldr {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin: 0 0 12px;
+    font-size: 1.0625rem;
+  }
+  .tldr p:last-child { margin-bottom: 0; }
+  .tldr .tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 750;
+    vertical-align: 1px;
+  }
+
+  section { margin-top: 36px; }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--rule);
+  }
+  h2 .h-icon {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  h3 { font-size: 1.0625rem; font-weight: 700; margin: 22px 0 8px; }
+
+  code, pre { font-family: var(--mono); font-size: 0.84rem; }
+  code { background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+  pre code { background: none; padding: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin: 0 0 16px; }
+  .table-wrap table { margin: 0; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule-soft); }
+  thead th { background: var(--accent-soft); color: var(--ink); font-size: 0.8125rem; font-weight: 700; border-bottom: 1px solid var(--rule); }
+  tbody tr:nth-child(even) td { background: var(--zebra); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td code { white-space: pre-wrap; overflow-wrap: anywhere; background: none; padding: 0; }
+  td.time { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.evidence td:nth-child(2) { width: 52%; }
+
+  .confidence {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 12px 3px 10px;
+    margin-right: 6px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .confidence .meter { display: inline-flex; gap: 2px; align-items: flex-end; }
+  .confidence .meter i { display: block; width: 4px; border-radius: 1px; background: var(--rule); }
+  .confidence .meter i:nth-child(1) { height: 7px; }
+  .confidence .meter i:nth-child(2) { height: 11px; }
+  .confidence .meter i:nth-child(3) { height: 15px; }
+  .confidence.high { color: var(--ok); background: var(--ok-bg); }
+  .confidence.medium { color: var(--unknown); background: var(--unknown-bg); }
+  .confidence.low { color: var(--problem); background: var(--problem-bg); }
+  .confidence.high .meter i,
+  .confidence.medium .meter i:nth-child(-n+2),
+  .confidence.low .meter i:nth-child(1) { background: currentColor; }
+
+  .note { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 0 0 14px; }
+  .note p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 640px) {
+    main { padding: 24px 16px 36px; }
+    h1 { font-size: 1.625rem; }
+    .verdict { padding: 14px 16px; gap: 12px; }
+    .verdict .icon { width: 34px; height: 34px; }
+    .verdict .headline { font-size: 1.1875rem; }
+    .titleblock div { border-right: 0; border-bottom: 1px solid var(--rule-soft); }
+    th, td { padding: 7px 8px; }
+  }
+  @media print {
+    :root {
+      --bg: #fff; --surface: #fff; --ink: #000; --muted: #444; --rule: #bbb; --rule-soft: #ddd;
+      --accent: #1d5a9e; --accent-soft: #eef3fa; --code-bg: #f4f5f7; --zebra: #fafafa;
+      --problem: #b3261e; --problem-bg: #fdeceb; --ok: #126b40; --ok-bg: #e4f4eb;
+      --unknown: #885200; --unknown-bg: #fcf0d9;
+    }
+    body { font-size: 10.5pt; }
+    main { max-width: none; padding: 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .table-wrap { overflow: visible; }
+    h2, h3 { break-after: avoid; }
+    tr, pre, .verdict, .tldr, .titleblock { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="kicker">Revit journal report</p>
+  <h1>journal.0101.txt</h1>
+  <dl class="titleblock">
+    <div><dt>Revit</dt><dd>2026.5.1, build 20261015_1515 (x64)</dd></div>
+    <div><dt>Session</dt><dd>7 Dec 2026, 12:41:05 – 13:06:41 (local time)</dd></div>
+    <div><dt>Ended</dt><dd>Crash (fatal error, program terminated)</dd></div>
+    <div><dt>Written</dt><dd>7 Dec 2026</dd></div>
+  </dl>
+
+  <div class="verdict problem">
+    <svg class="icon icon-problem" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="currentColor"/><path d="M24 12v15" class="mk-s" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="35" r="2.8" class="mk-f"/></svg>
+    <svg class="icon icon-ok" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="currentColor"/><path d="M14 24.5l7 7 13-14" fill="none" class="mk-s" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="icon icon-unknown" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="currentColor"/><path d="M18 18.5a6 6 0 1 1 8.5 5.5c-1.7.8-2.5 2-2.5 3.8v1" fill="none" class="mk-s" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="35.5" r="2.8" class="mk-f"/></svg>
+    <div>
+      <span class="label">Problem found</span>
+      <span class="headline">Revit crashed inside the ExampleTools “Renumber Sheets” add-in command</span>
+    </div>
+  </div>
+
+  <div class="tldr">
+    <p><span class="tag">TL;DR</span> At 13:06:34 Revit hit an unhandled .NET exception (<code>0xe0434352</code>) and shut down, 27 seconds after the ExampleTools add-in button <strong>Renumber Sheets</strong> (<code>ExampleTools.Commands.RenumberSheets</code>) was clicked. That command never returned, so the add-in is the prime suspect. Report it to the ExampleTools vendor (Example Tools Ltd) with the steps and the lines below, and avoid that button until they respond.</p>
+  </div>
+
+  <section id="what-happened">
+    <h2><svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>What happened</h2>
+    <p>Revit 2026.5.1 was started normally by the user (<code>explorer.exe</code>) at 12:41:05. The cloud workshared model <strong>Tower-A.rvt</strong> (project “Example Project”, Autodesk Docs) was opened in about 38 s, including 2 links. Normal work followed: a wall (12:47), the ExampleTools <em>Check Rooms</em> command (12:50, ran fine in 0.8 s), an Align (12:58), and opening a view (13:05:58).</p>
+    <p>At 13:06:07 the ExampleTools <em>Renumber Sheets</em> button was clicked. No completion line follows. At 13:06:34 Revit recorded an unhandled exception, showed “Revit has experienced a fatal error and cannot continue”, and terminated at 13:06:41. Any changes since the last save or sync were lost.</p>
+  </section>
+
+  <section id="likely-cause">
+    <h2><svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Likely cause</h2>
+    <p>The ExampleTools add-in command <code>ExampleTools.Commands.RenumberSheets</code> (vendor <code>EXMP</code>, Example Tools Ltd). When an add-in command finishes, Revit writes an <code>API External Command Time</code> line, as it did for Check Rooms at 12:50. For Renumber Sheets that line never appears: the command was still running when Revit died. No other user action happened in between, and the exception code <code>0xe0434352</code> means an unhandled .NET exception, which is typically add-in code. Memory rose by about 440 MB while it ran, but over 28 GB stayed free, so memory was not the issue.</p>
+
+    <h3>Evidence</h3>
+    <div class="table-wrap">
+      <table class="evidence">
+        <thead><tr><th>Time</th><th>Journal line</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="time">12:50:46</td>
+            <td><code>Jrn.RibbonEvent "Execute external command:...%ExampleTools%Model%CheckRooms%CheckRoomsCommand:ExampleTools.Commands.CheckRooms"</code><br><code>'   0.812054   1:&lt;&lt;&lt;API External Command Time</code></td>
+            <td>For comparison: another ExampleTools command started and returned normally.</td>
+          </tr>
+          <tr>
+            <td class="time">13:06:07</td>
+            <td><code>Jrn.RibbonEvent "Execute external command:CustomCtrl_%CustomCtrl_%CustomCtrl_%ExampleTools%Sheets%RenumberSheets%RenumberSheetsCommand:ExampleTools.Commands.RenumberSheets"</code></td>
+            <td>The last thing the user started. No <code>API External Command Time</code> follows: it never returned.</td>
+          </tr>
+          <tr>
+            <td class="time">13:06:34</td>
+            <td><code>' 0:&lt; ANTECEDENT:</code><br><code>'editor ArrowEditor</code><br><code>' 0:&lt; Exception occurred</code></td>
+            <td>Exception during ordinary selection mode, i.e. not inside a Revit drawing tool.</td>
+          </tr>
+          <tr>
+            <td class="time">13:06:34</td>
+            <td><code>'C 07-Dec-2026 13:06:34.361;   0:&lt; ExceptionCode=0xe0434352 ExceptionFlags=0x00000081 ExceptionAddress=00007FF912345678</code></td>
+            <td>Unhandled .NET exception: usually an add-in.</td>
+          </tr>
+          <tr>
+            <td class="time">13:06:34</td>
+            <td><code>' 0:&lt; TaskDialog "Revit has experienced a fatal error and cannot continue. "</code><br><code>'Id : TaskDialog_Fatal_Error_Occured</code></td>
+            <td>The fatal-error dialog the user saw.</td>
+          </tr>
+          <tr>
+            <td class="time">13:06:41</td>
+            <td><code>'C 07-Dec-2026 13:06:41.185;  program terminated</code></td>
+            <td>Revit closed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><p>A journal shows <em>what</em> Revit was doing, not <em>why</em> the add-in’s code failed. The exact exception type and stack trace are not in the journal; the vendor needs the steps (which sheets, which view was open) to reproduce it.</p></div>
+  </section>
+
+  <section id="also-seen">
+    <h2><svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Also seen</h2>
+    <ul>
+      <li><strong>SampleViewer add-in error on open (3×, 12:41:31).</strong> Its <code>DocumentOpened</code> handler threw <code>System.NullReferenceException</code> three times when Tower-A.rvt opened. Revit silently swallowed these; they did not cause the crash, but they are a real bug for Sample Software to fix.
+        <pre><code>' 3:&lt; API_ERROR {  System.NullReferenceException exception(Object reference not set to an instance of an object.) was thrown from a handler of Autodesk.Revit.Proxy.DB.Events.DocumentOpenedEventArgsProxy event. The API event handler was registered by application SampleViewer (5e6f7a8b-0000-4000-8000-000000000002). }</code></pre>
+      </li>
+      <li>Not a problem: two “Assembly version conflict” lines at start-up (common loader noise), a 38 s cloud open (normal for a cloud model with links), graphics on DirectX 11 hardware, plenty of free memory (lowest 28 GB) and GDI handles (896 of 10,000).</li>
+    </ul>
+  </section>
+
+  <section id="check-next">
+    <h2><svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg>Check next</h2>
+    <ol>
+      <li><strong>Check the ExampleTools version</strong> against the vendor’s latest release for Revit 2026 and their known issues for Renumber Sheets; update if older.</li>
+      <li><strong>Report it to Example Tools Ltd</strong> with the exception and command lines above, the Revit build (2026.5.1, 20261015_1515), and the steps: which view was open and which sheets were being renumbered. If Revit created a crash report folder under <code>%LOCALAPPDATA%\Autodesk\CER</code> at 13:06, include its journal copy.</li>
+      <li><strong>Confirm the cause</strong> (optional): on a copy/detached model, run Renumber Sheets again. If it crashes again, the add-in is confirmed; until fixed, renumber sheets manually and save/sync before using that tool.</li>
+    </ol>
+  </section>
+
+  <section id="confidence">
+    <h2><svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></svg>Confidence</h2>
+    <p><span class="confidence high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span> that the crash happened while ExampleTools’ Renumber Sheets command was running: the command never returned and nothing else happened in between. The internal reason is unknown. A reproduction, or the vendor reading the stack trace from a crash report, would confirm it.</p>
+  </section>
+
+  <section id="session">
+    <h2>Session timeline</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Event</th></tr></thead>
+        <tbody>
+          <tr><td class="time">12:41:05</td><td>Revit 2026.5.1 started; add-ins ExampleTools and SampleViewer loaded</td></tr>
+          <tr><td class="time">12:41:31</td><td>Opened cloud model Tower-A.rvt (38.2 s, 2 links); SampleViewer error ×3</td></tr>
+          <tr><td class="time">12:47:12</td><td>Wall created</td></tr>
+          <tr><td class="time">12:50:46</td><td>ExampleTools Check Rooms: “12 rooms checked. No problems found.” (0.8 s)</td></tr>
+          <tr><td class="time">12:58:30</td><td>Align</td></tr>
+          <tr><td class="time">13:05:58</td><td>Opened a view from the Project Browser</td></tr>
+          <tr><td class="time">13:06:07</td><td><strong>ExampleTools Renumber Sheets clicked — never returned</strong></td></tr>
+          <tr><td class="time">13:06:34</td><td><strong>Unhandled .NET exception 0xe0434352; fatal error dialog</strong></td></tr>
+          <tr><td class="time">13:06:41</td><td>Program terminated</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Written by an AI agent from the journal text with the revit-journal-analysis skill. Check the quoted lines in the journal before acting on them. This report quotes the user name, model and project names from the journal; share it inside your organisation only.
+  </footer>
+
+</main>
+</body>
+</html>

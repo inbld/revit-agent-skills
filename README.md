@@ -54,3 +54,13 @@ problems are welcome as examples.
 - [`revit-journal-analysis`](skills/revit-journal-analysis/SKILL.md): reads a Revit journal file and
   gives a short diagnosis of a crash, a hang, a slow open, a failing add-in or a cloud link problem.
   It can also write the diagnosis as a self-contained HTML report to keep or send.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/report-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/report-light.png">
+  <img alt="An HTML report of a slow model open: a red Problem found banner, a TL;DR, and the first sections" src="docs/report-light.png" width="720">
+</picture>
+
+Example reports from the synthetic sample journals, to download and open in a browser:
+[crash](skills/revit-journal-analysis/examples/journal.0101.report.html) and
+[slow open](skills/revit-journal-analysis/examples/journal.0102.report.html).
