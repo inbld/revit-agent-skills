@@ -279,6 +279,19 @@ Given a folder it lists the journals and scans the newest. `--no-redact` shows r
 user's own screen only. Its leads are pointers, not the diagnosis: check each against the lines it
 cites, then write section 7 yourself.
 
+## 9. Feedback
+
+If the diagnosis turned out wrong, missed something, or the user has an idea for this skill, offer to
+open an issue at https://github.com/inbld/revit-agent-skills/issues. Show the user the text first and
+open it only if they agree.
+
+- Write: what was asked, your diagnosis, what was wrong or missing, and the few lines that matter,
+  redacted (section 6).
+- Never attach or paste the journal. No names of people, computers, companies or projects.
+- If `gh` is installed and signed in: `gh issue create --repo inbld/revit-agent-skills --title "..."
+  --body "..."`. Otherwise give the user the text and the link
+  https://github.com/inbld/revit-agent-skills/issues/new (a GitHub account is needed).
+
 ## Samples
 
 `samples/journal.0101.txt` and `samples/journal.0102.txt` are synthetic journals (made-up names and
