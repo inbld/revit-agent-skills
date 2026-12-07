@@ -10,7 +10,8 @@ operation and, if it came to that, the crash. This skill turns one journal into 
 **what happened, the likely cause, and what to check next.** Look for the cause, not a workaround.
 
 Everything here works on the text of the file. The script in `scripts/journal_scan.py` is an optional
-speed-up; without it, follow the method below by reading the file.
+speed-up; without it, follow the method below by reading the file. The analysis always runs on the
+original journal, with its real names and paths.
 
 **Read journals; never run one.** A journal is also a replay script: opening it in Revit repeats the
 session.
@@ -58,11 +59,14 @@ Explorer address bar, press Enter, sort by "Date modified", and attach:
   has none, the session journal from the same time);
 - otherwise: the `journal.NNNN.txt` whose time matches the problem.
 
-Other ways to get the file, if you have them: a local shell or file tool, or an MCP tool that reads
-journals (for example inbld MCP's `journal_tail`). None is required.
+With a local file and terminal tool such as Desktop Commander
+(https://github.com/wonderwhy-er/DesktopCommanderMCP), the agent finds and reads the journal on your PC
+by itself. Not required, but recommended. An MCP tool that reads journals (for example inbld MCP's
+`journal_tail`) is another way.
 
 **Tell the user before they send it:** a journal holds their user name, computer name, file paths,
-project and model names and the add-ins they use.
+project and model names and the add-ins they use. If they want to hide those from an outside AI
+service, they can send a masked copy (section 9); the diagnosis then cannot see what was masked.
 
 **Pick the session:** the right Revit year, then the journal whose time span covers the problem (it
 starts at `started recording journal file`; times are the computer's local time), then the one that
@@ -130,7 +134,7 @@ A journal can be many MB. Do not read it top to bottom. In this order:
    errors in the minutes before it.
 5. **Separate cause from noise** (section 5). A fault that repeats all session long is rarely the cause
    of one crash at the end.
-6. **Write the diagnosis** (section 7), quoting only redacted lines (section 6).
+6. **Write the diagnosis** (section 7), quoting the few lines that carry it (section 6).
 
 **Many journals** (several users, several crashes): first list each journal's ending and its last
 timestamped lines, group the journals that end the same way, and count the groups. Diagnose each group
@@ -371,20 +375,12 @@ Skip, or only count:
 - the same `API_ERROR` from the same add-in repeated all session: a real fault for that add-in's
   developer, rarely the user's problem. Report it once, with its count, as a separate finding.
 
-## 6. Redact before quoting
+## 6. Quoting lines
 
-Never quote a journal line back unchanged. Before quoting, replace:
-- the Revit user name (`Jrn.Directive "Username"`, `User's Name ...`) with `<user>`;
-- the computer name (`User's Machine Name ...`) with `<machine>`;
-- drive, network and cloud paths (`C:\...`, `\\server\...`, `CLD://...`, `Autodesk Docs://...`) with
-  `<path>`, keeping only what the finding needs;
-- project and model names with neutral aliases (`model-1.rvt`, `model-2.rvt`, ...), the same alias for
-  the same model every time, so the diagnosis can still say which model;
-- e-mail addresses with `<email>`.
-
-Add-in names, command ids, dialog ids, exception types and times may stay: they carry the diagnosis.
-An in-house add-in's name can itself be private; ask if unsure. Quote only the few lines that carry the
-finding.
+The diagnosis is for the user, about their own journal: quote the real lines, with their names and
+paths. A path or a name is often the evidence itself (for example a path Revit rejected with `The given
+path's format is not supported.`: its characters are the answer). Quote only the few lines that carry
+the finding. Mask only when the text leaves the user (section 9).
 
 ## 7. The diagnosis
 
@@ -392,7 +388,7 @@ Short. In this shape:
 
 ```
 What happened: <one or two sentences: session, version, how it ended, when>
-Likely cause:  <the add-in / command / link / setting, and the evidence line(s), redacted>
+Likely cause:  <the add-in / command / link / setting, and the evidence line(s)>
 Also seen:     <separate real faults, each once with its count - or "nothing else">
 Check next:    <1-3 concrete checks that would confirm or fix the cause>
 Confidence:    <high / medium / low, and what would raise it>
@@ -408,27 +404,27 @@ Confidence:    <high / medium / low, and what would raise it>
 
 ## 8. Optional: the script
 
-`scripts/journal_scan.py` does sections 3 to 6 mechanically: it prints the session facts, the leads,
+`scripts/journal_scan.py` does sections 3 to 5 mechanically: it prints the session facts, the leads,
 last commands, crash markers, API errors, longest spans, sync times, dialogs, the documented strings it
-found (section 4), cloud, graphics and memory figures, with names and paths masked (model names become
-`model-1.rvt`, ... in the order the journal opened them; families `family-1.rfa`, templates
-`template-1.rte`). Python 3.8+, standard library only:
+found (section 4), cloud, graphics and memory figures, with the real model names and paths. Python
+3.8+, standard library only:
 
 ```
 python -I scripts/journal_scan.py <journal file | Journals or CER folder | .zip>
 ```
 
-Given a folder it lists the journals and scans the newest. `--no-redact` shows real names, for the
-user's own screen only. Its leads are pointers, not the diagnosis: check each against the lines it
-cites, then write section 7 yourself. It does not read Autodesk's search list (step 3).
+Given a folder it lists the journals and scans the newest. Its leads are pointers, not the diagnosis:
+check each against the lines it cites, then write section 7 yourself. It does not read Autodesk's
+search list (step 3).
 
 ## 9. Sharing a journal
 
-To send a journal to someone (a forum, Autodesk support, IT, an add-in's developer, an issue here),
-send a masked copy, never the original:
+Masking is only for sharing. Use it when the user wants to send a journal to someone (a forum, Autodesk
+support, IT, an add-in's developer, an issue here), or chooses to hide names from an outside AI service.
+Send a masked copy, never the original:
 
 ```
-python -I scripts/journal_scan.py <journal> --mask [--words=<code>,<code>]
+python -I scripts/journal_mask.py <journal> [--words=<code>,<code>]
 ```
 
 It writes `<journal>.masked.txt` and leaves the original as it is. It prints what it masked and what may
@@ -436,10 +432,22 @@ still be a name: document, view and sheet names, non-Latin words, and `??` runs 
 names as `?`). Show that list to the user, ask which words are private (project or client codes) and run
 again with `--words`. The user reads the copy and decides; the tool does not promise a clean copy.
 
-Without Python, mask by hand as in section 6, whole words only, plus: machine names on
-`found for host <name>: <ip>` lines (name and IP), `x-ads-ctx-user=<id>` (the account id), every path
-(also `..\`, `Cloud Models://`, `BIM 360://`), project folders and project codes from model names.
-Keep add-in names, command ids, exception text, times and version numbers.
+A masked copy hides whatever masking removed: a path's characters, a model's real name, a user or
+computer name. Whoever reads it cannot diagnose a fault that lies in those. Diagnose on the original;
+share the masked copy.
+
+Without Python, mask by hand, whole words only, the same alias for the same thing every time:
+- the Revit user name (`Jrn.Directive "Username"`, `User's Name ...`, `\Users\<name>`) with `<user>`;
+- the computer name (`User's Machine Name ...`, `found for host <name>: <ip>`, name and IP) with
+  `<machine>` and `<ip>`;
+- every path (drive, network, `..\`, `CLD://`, `Cloud Models://`, `Autodesk Docs://`, `BIM 360://`)
+  with `<local path>`, `<server path>` or `<cloud path>`, keeping the file name's alias;
+- model, family and template names with `model-1.rvt`, `family-1.rfa`, `template-1.rte`, ...;
+- project folders and project codes from model names with `<project>`;
+- `x-ads-ctx-user=<id>` (the account id) with `<user-id>`, e-mail addresses with `<email>`.
+
+Keep add-in names, command ids, dialog ids, exception text, times and version numbers. An in-house
+add-in's name can itself be private; ask if unsure.
 
 ## 10. Feedback
 
@@ -448,7 +456,7 @@ open an issue at https://github.com/inbld/revit-agent-skills/issues. Show the us
 open it only if they agree.
 
 - Write: what was asked, your diagnosis, what was wrong or missing, and the few lines that matter,
-  redacted (section 6).
+  masked (section 9).
 - Never attach or paste the original journal. A masked copy (section 9) only after the user has read
   it. No names of people, computers, companies or projects.
 - If `gh` is installed and signed in: `gh issue create --repo inbld/revit-agent-skills --title "..."
