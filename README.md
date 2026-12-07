@@ -52,5 +52,4 @@ problems are welcome as examples.
 ## Skills
 
 - [`revit-journal-analysis`](skills/revit-journal-analysis/SKILL.md): reads a Revit journal file and
-  gives a short diagnosis of a crash, a hang, a slow open, a failing add-in or a cloud link problem,
-  with names and paths masked.
+  gives a short diagnosis of a crash, a hang, a slow open, a failing add-in or a cloud link problem.

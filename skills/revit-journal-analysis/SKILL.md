@@ -65,8 +65,9 @@ by itself. Not required, but recommended. An MCP tool that reads journals (for e
 `journal_tail`) is another way.
 
 **Tell the user before they send it:** a journal holds their user name, computer name, file paths,
-project and model names and the add-ins they use. If they want to hide those from an outside AI
-service, they can send a masked copy (section 9); the diagnosis then cannot see what was masked.
+project and model names and the add-ins they use. The analysis reads it as it is. Only if they choose
+not to share those names with an outside AI service can they send a masked copy instead (section 9);
+the diagnosis then cannot see what was masked.
 
 **Pick the session:** the right Revit year, then the journal whose time span covers the problem (it
 starts at `started recording journal file`; times are the computer's local time), then the one that
@@ -402,26 +403,34 @@ Confidence:    <high / medium / low, and what would raise it>
 - Do not suggest deleting caches, reinstalling Revit or disabling all add-ins unless the evidence points
   there.
 
-## 8. Optional: the script
+## 8. Optional: the scripts
 
-`scripts/journal_scan.py` does sections 3 to 5 mechanically: it prints the session facts, the leads,
-last commands, crash markers, API errors, longest spans, sync times, dialogs, the documented strings it
-found (section 4), cloud, graphics and memory figures, with the real model names and paths. Python
-3.8+, standard library only:
+Two separate scripts, both optional. Python 3.8+, standard library only.
+
+### `journal_scan.py`: the analysis
+
+Reads the journal and prints what it finds as it is, real names and paths included: no masking, no flag.
 
 ```
 python -I scripts/journal_scan.py <journal file | Journals or CER folder | .zip>
 ```
 
-Given a folder it lists the journals and scans the newest. Its leads are pointers, not the diagnosis:
-check each against the lines it cites, then write section 7 yourself. It does not read Autodesk's
-search list (step 3).
+It does sections 3 to 5 mechanically: the session facts, the leads, last commands, crash markers, API
+errors, longest spans, sync times, dialogs, the documented strings it found (section 4), cloud,
+graphics and memory figures. Given a folder it lists the journals and scans the newest. Its leads are
+pointers, not the diagnosis: check each against the lines it cites, then write section 7 yourself. It
+does not read Autodesk's search list (step 3).
+
+### `journal_mask.py`: only to share a journal
+
+A separate tool, used only when the user chooses to share a journal (a GitHub sample or issue, a forum,
+Autodesk support, IT, an add-in vendor): never part of the analysis. See section 9.
 
 ## 9. Sharing a journal
 
-Masking is only for sharing. Use it when the user wants to send a journal to someone (a forum, Autodesk
-support, IT, an add-in's developer, an issue here), or chooses to hide names from an outside AI service.
-Send a masked copy, never the original:
+Masking is only for sharing, never part of the analysis. Use it when the user wants to send a journal
+to someone (a forum, Autodesk support, IT, an add-in's developer, an issue here), or chooses to hide
+names from an outside AI service. Send a masked copy, never the original:
 
 ```
 python -I scripts/journal_mask.py <journal> [--words=<code>,<code>]
